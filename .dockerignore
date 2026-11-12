@@ -1,12 +1,27 @@
-.git
-.gitignore
-.dockerignore
+node_modules
+**/node_modules
 
 dist
-node_modules
+**/dist
 coverage
 
-.editorconfig
-Dockerfile
+.git
+.github
+
+.env
+.env.*
+**/*.env
+**/*.env.*
+
+test
+tests
+**/*.spec.ts
+**/*.e2e-spec.ts
+
+*.log
+npm-debug.log*
+
+.vscode
+.idea
 README.md
-tslint.json
+.DS_Store

@@ -1,25 +1,35 @@
-# Build stage
-FROM public.ecr.aws/docker/library/node:20-alpine AS build
+# Build
+FROM node:24-bookworm-slim AS builder
 
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm install --legacy-peer-deps
-ENV NODE_ENV=production
+
+RUN npm ci
 
 COPY . .
+
 RUN npm run build
 
-# Runtime stage
-FROM public.ecr.aws/docker/library/node:20-alpine
+RUN npm prune --omit=dev
+
+
+# Production
+FROM node:24-bookworm-slim AS production
 
 WORKDIR /app
 
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
-COPY --from=build /app/src/infra/config/env/production.env ./src/infra/config/env/production.env
-COPY --from=build /app/package.json ./
+ENV NODE_ENV=production
+ENV PORT=8090
 
-EXPOSE 8080
+COPY --from=builder --chown=node:node /app/node_modules ./node_modules
 
-CMD ["npm", "run", "start:prod"]
+COPY --from=builder --chown=node:node /app/dist ./dist
+
+COPY --from=builder --chown=node:node /app/package.json ./package.json
+
+USER node
+
+EXPOSE 8090
+
+CMD ["node", "dist/main.js"]
