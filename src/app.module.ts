@@ -14,6 +14,7 @@ import { SMTPModule } from './infra/smtp/smtp.module';
 import { PaymentOrdersModule } from './modules/payment-orders/payment-orders.module';
 import { EventsModule } from './modules/events/events.module';
 import { PaymentGatewayModule } from './infra/payment-gateway/payment-gateway.module';
+import { HealthCheckModule } from './infra/health-check/health-check.module';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -36,6 +37,7 @@ const isProduction = process.env.NODE_ENV === 'production';
     PaymentOrdersModule,
     EventsModule,
     PaymentGatewayModule,
+    HealthCheckModule,
   ],
   providers: [
     {
