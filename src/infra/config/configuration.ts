@@ -1,7 +1,7 @@
 export const configuration = () => ({
   app_host: process.env.APP_HOST,
   NODE_ENV: process.env.NODE_ENV,
-  port: parseInt(process.env.PORT, 10) || 8080,
+  port: parseInt(process.env.PORT, 10) || 8090,
   database: {
     tag: process.env.DB_TAG,
     url: process.env.DB_URL,
